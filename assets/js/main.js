@@ -54,7 +54,7 @@ if ("IntersectionObserver" in window && sections.length) {
 }
 
 const revealItems = document.querySelectorAll(
-  ".section, .project-card, .skill-card, .service-card, .timeline-item, .about-panel"
+  ".section, .project-card, .skill-card, .service-card, .timeline-item, .about-panel, .review-card"
 );
 
 if ("IntersectionObserver" in window && revealItems.length) {
@@ -72,4 +72,35 @@ if ("IntersectionObserver" in window && revealItems.length) {
   );
 
   revealItems.forEach((item) => revealObserver.observe(item));
+}
+
+const reviewCarousel = document.querySelector("[data-review-carousel]");
+
+if (reviewCarousel) {
+  const track = reviewCarousel.querySelector("[data-review-track]");
+  const prev = reviewCarousel.querySelector("[data-review-prev]");
+  const next = reviewCarousel.querySelector("[data-review-next]");
+
+  const updateReviewControls = () => {
+    if (!track || !prev || !next) return;
+    const maxScroll = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= maxScroll;
+  };
+
+  const scrollReviews = (direction) => {
+    if (!track) return;
+    const firstCard = track.querySelector(".review-card");
+    const gap = 22;
+    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth;
+    track.scrollBy({ left: direction * cardWidth, behavior: "smooth" });
+  };
+
+  if (track && prev && next) {
+    prev.addEventListener("click", () => scrollReviews(-1));
+    next.addEventListener("click", () => scrollReviews(1));
+    track.addEventListener("scroll", updateReviewControls, { passive: true });
+    window.addEventListener("resize", updateReviewControls);
+    updateReviewControls();
+  }
 }

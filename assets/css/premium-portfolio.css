@@ -975,12 +975,169 @@ body::after {
   margin-top: 24px;
 }
 
+.reviews-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.reviews-section::before {
+  content: "";
+  position: absolute;
+  inset: 8% -10% auto auto;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(36, 4, 217, 0.36), transparent 68%);
+  pointer-events: none;
+}
+
+.reviews-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.reviews-heading .text-link {
+  flex: 0 0 auto;
+}
+
+.reviews-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.reviews-viewport {
+  overflow: hidden;
+}
+
+.reviews-track {
+  display: grid;
+  grid-auto-columns: minmax(310px, calc((100% - 44px) / 3));
+  grid-auto-flow: column;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-card {
+  position: relative;
+  min-height: 330px;
+  padding: clamp(22px, 3vw, 32px);
+  color: var(--premium-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05)),
+    radial-gradient(circle at 92% 12%, rgba(24, 216, 255, 0.14), transparent 30%);
+  border: 1px solid var(--premium-line);
+  border-radius: 30px;
+  box-shadow: var(--premium-shadow-soft);
+  scroll-snap-align: start;
+  overflow: hidden;
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.review-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(36, 4, 217, 0.3), transparent 46%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.review-card:hover,
+.reveal-ready .review-card.is-visible:hover {
+  transform: translateY(-7px);
+  border-color: rgba(24, 216, 255, 0.42);
+  box-shadow: 0 24px 70px rgba(36, 4, 217, 0.34);
+}
+
+.review-card:hover::before {
+  opacity: 1;
+}
+
+.review-title,
+.review-rating,
+.review-card blockquote {
+  position: relative;
+  z-index: 1;
+}
+
+.review-title {
+  margin: 0 0 18px;
+  min-height: 58px;
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 850;
+  line-height: 1.28;
+}
+
+.review-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.review-rating span {
+  color: #ff8a00;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(255, 138, 0, 0.34);
+}
+
+.review-rating strong {
+  color: var(--premium-text);
+}
+
+.review-card blockquote {
+  margin: 0;
+  color: var(--premium-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.review-control {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--premium-accent), var(--premium-accent-2));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow: 0 16px 42px rgba(36, 4, 217, 0.34);
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease, opacity 220ms ease;
+}
+
+.review-control:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 52px rgba(36, 4, 217, 0.46);
+}
+
+.review-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+  transform: none;
+}
+
 .reveal-ready .section,
 .reveal-ready .project-card,
 .reveal-ready .skill-card,
 .reveal-ready .service-card,
 .reveal-ready .timeline-item,
-.reveal-ready .about-panel {
+.reveal-ready .about-panel,
+.reveal-ready .review-card {
   opacity: 0;
   transform: translateY(24px) scale(0.985);
   transition: opacity 620ms ease, transform 620ms cubic-bezier(.2,.75,.2,1);
@@ -991,7 +1148,8 @@ body::after {
 .reveal-ready .skill-card.is-visible,
 .reveal-ready .service-card.is-visible,
 .reveal-ready .timeline-item.is-visible,
-.reveal-ready .about-panel.is-visible {
+.reveal-ready .about-panel.is-visible,
+.reveal-ready .review-card.is-visible {
   opacity: 1;
   transform: translateY(0) scale(1);
 }
@@ -1024,6 +1182,28 @@ body::after {
 
   .service-card {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .reviews-heading {
+    display: block;
+  }
+
+  .reviews-heading .text-link {
+    display: inline-flex;
+    margin-top: 16px;
+  }
+
+  .reviews-carousel {
+    grid-template-columns: 1fr;
+  }
+
+  .review-control {
+    display: none;
+  }
+
+  .reviews-track {
+    grid-auto-columns: minmax(280px, 88%);
+    overflow-x: auto;
   }
 }
 
