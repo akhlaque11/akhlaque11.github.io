@@ -1,4 +1,4 @@
-/* akhlaque.dev: theme switch, navigation, reveal-on-scroll, reviews carousel */
+/* akhlaque.dev: theme switch, navigation, reveal-on-scroll, reviews carousel, contact form */
 (function () {
   'use strict';
 
@@ -257,6 +257,99 @@
     );
     window.addEventListener('resize', updateButtons);
     updateButtons();
+  }
+
+  /* ---------- Contact form (Web3Forms, falls back to the visitor's email app) ---------- */
+  var form = document.querySelector('[data-contact-form]');
+
+  if (form) {
+    var CONTACT_EMAIL = 'akhlaque@akhlaque.dev';
+    var NEEDS_WEBSITE = ['Free website check', 'Fix a problem on my website'];
+    var topicSelect = form.elements.topic;
+    var websiteInput = form.elements.website;
+    var websiteOptional = form.querySelector('[data-website-optional]');
+    var statusBox = form.querySelector('[data-form-status]');
+    var submitButton = form.querySelector('[type="submit"]');
+
+    var value = function (name) {
+      var el = form.elements[name];
+      return el && el.value ? el.value.trim() : '';
+    };
+
+    // The website link is only required when the request is about an existing site
+    var syncWebsite = function () {
+      var required = NEEDS_WEBSITE.indexOf(topicSelect.value) !== -1;
+      websiteInput.required = required;
+      if (websiteOptional) websiteOptional.hidden = required;
+    };
+
+    var showStatus = function (type, message) {
+      statusBox.hidden = false;
+      statusBox.className = 'form-status is-' + type;
+      statusBox.textContent = message;
+    };
+
+    topicSelect.addEventListener('change', syncWebsite);
+    syncWebsite();
+
+    // Buttons such as "Get a free website check" pre-select the matching option
+    forEach(document.querySelectorAll('a[data-topic]'), function (link) {
+      link.addEventListener('click', function () {
+        topicSelect.value = link.getAttribute('data-topic');
+        syncWebsite();
+      });
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (form.elements.botcheck && form.elements.botcheck.checked) return;
+
+      var topic = value('topic');
+      var hasKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value('access_key'));
+
+      // No Web3Forms key yet (or a very old browser): open an email with the details filled in
+      if (!hasKey || !window.fetch || !window.FormData) {
+        var body = [
+          'Name: ' + value('name'),
+          'Email: ' + value('email'),
+          'Need: ' + topic,
+          'Website: ' + (value('website') || '-'),
+          '',
+          value('message')
+        ].join('\n');
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(topic + ' request') + '&body=' + encodeURIComponent(body);
+        showStatus('info', 'Your email app should open with your details filled in. If it doesn\'t, email ' + CONTACT_EMAIL + ' or message me on WhatsApp.');
+        return;
+      }
+
+      form.elements.subject.value = topic + ' request from akhlaque.dev';
+      submitButton.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      showStatus('info', 'Sending your request...');
+
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            if (!response.ok || !data.success) throw new Error(data.message || 'Request failed');
+          });
+        })
+        .then(function () {
+          form.reset();
+          syncWebsite();
+          showStatus('success', 'Thanks! Your request was sent. I\'ll reply by email.');
+        })
+        .catch(function () {
+          showStatus('error', 'Sorry, the request could not be sent. Please email ' + CONTACT_EMAIL + ' or message me on WhatsApp.');
+        })
+        .then(function () {
+          submitButton.disabled = false;
+          form.removeAttribute('aria-busy');
+        });
+    });
   }
 
   /* ---------- Footer year ---------- */
