@@ -1,106 +1,265 @@
-const header = document.querySelector("[data-header]");
-const nav = document.querySelector("[data-nav]");
-const navToggle = document.querySelector("[data-nav-toggle]");
-const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
-const year = document.querySelector("[data-year]");
+/* akhlaque.dev: theme switch, navigation, reveal-on-scroll, reviews carousel */
+(function () {
+  'use strict';
 
-if (year) {
-  year.textContent = new Date().getFullYear();
-}
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var THEME_COLORS = { dark: '#070b19', light: '#f7f8fc' };
 
-const setHeaderState = () => {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 12);
-};
+  function onMediaChange(mql, handler) {
+    if (mql.addEventListener) mql.addEventListener('change', handler);
+    else if (mql.addListener) mql.addListener(handler);
+  }
 
-setHeaderState();
-window.addEventListener("scroll", setHeaderState, { passive: true });
+  function forEach(list, fn) {
+    Array.prototype.forEach.call(list, fn);
+  }
 
-if (navToggle && nav && header) {
-  navToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("is-open");
-    document.body.classList.toggle("nav-open", isOpen);
-    header.classList.toggle("is-open", isOpen);
-    navToggle.setAttribute("aria-expanded", String(isOpen));
+  /* ---------- Theme (dark / light) ---------- */
+  var themeToggle = document.querySelector('[data-theme-toggle]');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function savedTheme() {
+    try {
+      var value = localStorage.getItem('theme');
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (e) {
+      /* private mode: the choice just won't be remembered */
+    }
+  }
+
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    if (themeMeta) themeMeta.setAttribute('content', THEME_COLORS[theme]);
+    if (themeToggle) {
+      var label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.setAttribute('title', label);
+    }
+  }
+
+  function switchTheme(theme, origin) {
+    if (reduceMotion.matches) {
+      applyTheme(theme);
+      return;
+    }
+
+    // Browsers without View Transitions: quick colour cross-fade
+    if (typeof document.startViewTransition !== 'function' || !origin) {
+      root.classList.add('theme-anim');
+      applyTheme(theme);
+      window.setTimeout(function () {
+        root.classList.remove('theme-anim');
+      }, 450);
+      return;
+    }
+
+    // Modern browsers: the new theme grows as a circle from the toggle button
+    var rect = origin.getBoundingClientRect();
+    var x = rect.left + rect.width / 2;
+    var y = rect.top + rect.height / 2;
+    var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    var transition = document.startViewTransition(function () {
+      applyTheme(theme);
+    });
+
+    transition.ready
+      .then(function () {
+        root.animate(
+          {
+            clipPath: [
+              'circle(0px at ' + x + 'px ' + y + 'px)',
+              'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'
+            ]
+          },
+          {
+            duration: 650,
+            easing: 'cubic-bezier(0.22, 0.8, 0.24, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      })
+      .catch(function () {});
+  }
+
+  applyTheme(currentTheme());
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      saveTheme(next);
+      switchTheme(next, themeToggle);
+    });
+  }
+
+  // Follow the device setting until the visitor picks a theme themselves
+  onMediaChange(window.matchMedia('(prefers-color-scheme: light)'), function (event) {
+    if (!savedTheme()) switchTheme(event.matches ? 'light' : 'dark', null);
   });
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      document.body.classList.remove("nav-open");
-      header.classList.remove("is-open");
-      navToggle.setAttribute("aria-expanded", "false");
+  /* ---------- Header & mobile navigation ---------- */
+  var header = document.querySelector('[data-header]');
+  var nav = document.querySelector('[data-nav]');
+  var navToggle = document.querySelector('[data-nav-toggle]');
+
+  function setNav(open) {
+    nav.classList.toggle('is-open', open);
+    if (header) header.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (nav && navToggle) {
+    navToggle.addEventListener('click', function () {
+      setNav(!nav.classList.contains('is-open'));
+    });
+
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setNav(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        setNav(false);
+        navToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (nav.classList.contains('is-open') && header && !header.contains(event.target)) setNav(false);
+    });
+
+    onMediaChange(window.matchMedia('(min-width: 1024px)'), function (event) {
+      if (event.matches) setNav(false);
+    });
+  }
+
+  if (header) {
+    var updateHeader = function () {
+      header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
+  /* ---------- Highlight the section in view ---------- */
+  if (nav && 'IntersectionObserver' in window) {
+    var links = {};
+    forEach(nav.querySelectorAll('a[href^="#"]'), function (link) {
+      links[link.getAttribute('href').slice(1)] = link;
+    });
+
+    var setActive = function (id) {
+      Object.keys(links).forEach(function (key) {
+        var active = key === id;
+        links[key].classList.toggle('is-active', active);
+        if (active) links[key].setAttribute('aria-current', 'location');
+        else links[key].removeAttribute('aria-current');
+      });
+    };
+
+    var sectionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+
+    forEach(document.querySelectorAll('main section[id]'), function (section) {
+      sectionObserver.observe(section);
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  forEach(document.querySelectorAll('[data-stagger]'), function (group) {
+    forEach(group.children, function (child, index) {
+      child.setAttribute('data-reveal', '');
+      child.style.setProperty('--reveal-delay', (index % 4) * 90 + 'ms');
     });
   });
-}
 
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+    );
 
-if ("IntersectionObserver" in window && sections.length) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const active = `.site-nav a[href="#${entry.target.id}"]`;
-        navLinks.forEach((link) => link.classList.toggle("is-active", link.matches(active)));
-      });
-    },
-    { rootMargin: "-45% 0px -45% 0px", threshold: 0.01 }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-}
-
-const revealItems = document.querySelectorAll(
-  ".section, .project-card, .skill-card, .service-card, .timeline-item, .about-panel, .review-card"
-);
-
-if ("IntersectionObserver" in window && revealItems.length) {
-  document.body.classList.add("reveal-ready");
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.08 }
-  );
-
-  revealItems.forEach((item) => revealObserver.observe(item));
-}
-
-const reviewCarousel = document.querySelector("[data-review-carousel]");
-
-if (reviewCarousel) {
-  const track = reviewCarousel.querySelector("[data-review-track]");
-  const prev = reviewCarousel.querySelector("[data-review-prev]");
-  const next = reviewCarousel.querySelector("[data-review-next]");
-
-  const updateReviewControls = () => {
-    if (!track || !prev || !next) return;
-    const maxScroll = track.scrollWidth - track.clientWidth - 2;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= maxScroll;
-  };
-
-  const scrollReviews = (direction) => {
-    if (!track) return;
-    const firstCard = track.querySelector(".review-card");
-    const gap = 22;
-    const cardWidth = firstCard ? firstCard.getBoundingClientRect().width + gap : track.clientWidth;
-    track.scrollBy({ left: direction * cardWidth, behavior: "smooth" });
-  };
-
-  if (track && prev && next) {
-    prev.addEventListener("click", () => scrollReviews(-1));
-    next.addEventListener("click", () => scrollReviews(1));
-    track.addEventListener("scroll", updateReviewControls, { passive: true });
-    window.addEventListener("resize", updateReviewControls);
-    updateReviewControls();
+    // Only hide what is still below the fold, so nothing on screen ever blinks
+    var fold = window.innerHeight * 0.92;
+    forEach(document.querySelectorAll('[data-reveal]'), function (el) {
+      if (el.getBoundingClientRect().top < fold) return;
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
   }
-}
+
+  /* ---------- Reviews carousel ---------- */
+  var track = document.querySelector('[data-carousel-track]');
+  var prevButton = document.querySelector('[data-carousel-prev]');
+  var nextButton = document.querySelector('[data-carousel-next]');
+
+  if (track && prevButton && nextButton) {
+    var stepSize = function () {
+      var first = track.firstElementChild;
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 20;
+      return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+    };
+
+    var updateButtons = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prevButton.disabled = track.scrollLeft <= 2;
+      nextButton.disabled = track.scrollLeft >= max;
+    };
+
+    var scrollCards = function (direction) {
+      track.scrollBy({ left: direction * stepSize(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    prevButton.addEventListener('click', function () {
+      scrollCards(-1);
+    });
+    nextButton.addEventListener('click', function () {
+      scrollCards(1);
+    });
+
+    var ticking = false;
+    track.addEventListener(
+      'scroll',
+      function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          updateButtons();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+  }
+
+  /* ---------- Footer year ---------- */
+  var year = document.querySelector('[data-year]');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();

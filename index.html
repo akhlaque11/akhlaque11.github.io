@@ -1,408 +1,640 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Akhlaque Ahmed is a PHP Laravel and WordPress/WooCommerce plugin developer building remote-ready Laravel apps, WordPress plugins, WooCommerce customizations, and frontend integrations.">
-  <meta name="keywords" content="PHP Developer, Laravel Developer, WordPress Developer, WooCommerce Developer, Plugin Developer, Remote Developer, Livewire Developer, Vue.js Developer, React.js Developer">
-  <title>Akhlaque Ahmed | PHP Laravel & WordPress Developer</title>
+  <title>Akhlaque Ahmed | PHP Laravel, CodeIgniter, WordPress &amp; Flutter Developer</title>
+  <meta name="description" content="Akhlaque Ahmed is a PHP developer for Laravel, CodeIgniter 3/4 and WordPress/WooCommerce, and builds Flutter mobile apps for remote clients.">
+  <meta name="author" content="Akhlaque Ahmed">
   <link rel="canonical" href="https://akhlaque.dev/">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="stylesheet" href="assets/css/premium-portfolio.css">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b19">
+
+  <!-- Pick the saved theme (or the device setting) before the page paints -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f8fc' : '#070b19');
+    })();
+  </script>
+
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Akhlaque Ahmed">
+  <meta property="og:title" content="Akhlaque Ahmed | PHP Laravel, CodeIgniter, WordPress &amp; Flutter Developer">
+  <meta property="og:description" content="Laravel and CodeIgniter apps, WordPress/WooCommerce plugins and Flutter mobile apps for remote clients. Live demos and verified Upwork reviews.">
+  <meta property="og:url" content="https://akhlaque.dev/">
+  <meta property="og:image" content="https://akhlaque.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akhlaque Ahmed, PHP Laravel, CodeIgniter, WordPress and Flutter developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Akhlaque Ahmed | PHP Laravel, CodeIgniter, WordPress &amp; Flutter Developer">
+  <meta name="twitter:description" content="Laravel and CodeIgniter apps, WordPress/WooCommerce plugins and Flutter mobile apps for remote clients.">
+  <meta name="twitter:image" content="https://akhlaque.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Akhlaque Ahmed",
+    "url": "https://akhlaque.dev/",
+    "email": "mailto:akhlaque@akhlaque.dev",
+    "jobTitle": "PHP (Laravel, CodeIgniter, WordPress) & Flutter Developer",
+    "description": "Freelance PHP developer building Laravel and CodeIgniter 3/4 apps, WordPress plugins, WooCommerce customizations and Flutter mobile apps for remote clients.",
+    "knowsAbout": ["PHP", "Laravel", "Livewire", "CodeIgniter 3", "CodeIgniter 4", "WordPress", "WooCommerce", "WordPress plugin development", "Flutter", "Dart", "Mobile app development", "MySQL", "REST APIs", "Vue.js", "React"],
+    "sameAs": [
+      "https://github.com/akhlaque11",
+      "https://www.upwork.com/freelancers/~01869c38de4f145359",
+      "https://www.youtube.com/channel/UCOEaPuTAFePxuEOhCjQaPPA"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 3v12M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" data-header>
-    <a class="brand" href="#top" aria-label="Akhlaque Ahmed home">
-      <span class="brand-mark">AA</span>
-      <span>Akhlaque Ahmed</span>
-    </a>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Akhlaque Ahmed, back to top">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span class="brand-name">Akhlaque Ahmed</span>
+      </a>
 
-    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-navigation">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span class="sr-only">Menu</span>
-    </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#reviews">Reviews</a>
+        <a class="nav-cta" href="#contact">Let's talk</a>
+      </nav>
 
-    <nav class="site-nav" id="primary-navigation" data-nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
-    </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow">Upwork &amp; freelance developer since 2021</p>
-        <h1 id="hero-title"><span>Akhlaque</span><span>Ahmed</span></h1>
-        <p class="hero-lede">
-          <span>PHP Laravel &amp; WordPress/WooCommerce</span>
-          <span>plugin developer building business apps,</span>
-          <span>custom plugins, dashboards, and</span>
-          <span>client-ready product showcases.</span>
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">View Projects</a>
-          <a class="button secondary" href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">Download CV</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="proof-strip" aria-label="Portfolio highlights">
-      <div>
-        <strong>2021-Present</strong>
-        <span>Upwork &amp; freelance experience</span>
-      </div>
-      <div>
-        <strong>PHP + Laravel</strong>
-        <span>Apps, dashboards, Livewire workflows</span>
-      </div>
-      <div>
-        <strong>WordPress</strong>
-        <span>Plugins, themes, WooCommerce, Divi 5</span>
-      </div>
-      <div>
-        <strong>Remote Ready</strong>
-        <span>Clear demos, GitHub, CV, Upwork profile</span>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">About</p>
-        <h2>Developer for practical web products, client workflows, and eCommerce systems.</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-copy">
-          <p>I am a PHP developer focused on Laravel applications, WordPress plugin/theme development, WooCommerce customization, and modern frontend integrations. Since 2021, I have worked through Upwork and project-based freelance work, building business tools, customer portals, product demos, admin panels, and conversion-focused eCommerce features.</p>
-          <p>My work is strongest where backend logic meets a polished user experience: Laravel + Livewire dashboards, WooCommerce order and product workflows, custom WordPress modules, AJAX interactions, and Vue.js or React.js frontend components.</p>
-        </div>
-        <div class="about-panel">
-          <h3>Best fit projects</h3>
-          <ul>
-            <li>Laravel and Livewire business applications</li>
-            <li>WordPress plugin development and customization</li>
-            <li>WooCommerce product, checkout, order, and customer flows</li>
-            <li>Static product showcases for plugins and SaaS tools</li>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Available for new projects</p>
+          <h1 class="hero-title" id="hero-title">Akhlaque <span class="text-gradient">Ahmed</span></h1>
+          <p class="hero-lede">PHP developer for Laravel, CodeIgniter 3/4 &amp; WordPress/WooCommerce, plus Flutter mobile apps. I build business apps, custom plugins, and dashboards.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#projects">View Projects <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">Download CV <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+          </div>
+          <ul class="hero-stack" aria-label="Core stack">
+            <li>PHP</li>
+            <li>Laravel</li>
+            <li>CodeIgniter</li>
+            <li>WordPress</li>
+            <li>WooCommerce</li>
+            <li>Flutter</li>
           </ul>
         </div>
+
+        <div class="hero-visual">
+          <figure class="shot shot-back">
+            <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">optical-pms.netlify.app</span></div>
+            <img src="assets/img/optical-pms.webp" width="1600" height="1111" alt="Optical PMS dashboard built with Laravel and Livewire">
+          </figure>
+          <figure class="shot shot-front">
+            <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">trackforge-pro.netlify.app</span></div>
+            <img src="assets/img/trackforge-pro.webp" width="1600" height="1111" fetchpriority="high" alt="TrackForge Pro WooCommerce order tracking portal">
+          </figure>
+          <div class="float-card float-live">
+            <span class="float-icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+            <span><strong>Since 2021</strong><small>Upwork &amp; freelance work</small></span>
+          </div>
+          <div class="float-card float-rating">
+            <span class="float-icon is-star" aria-hidden="true">&#9733;</span>
+            <span><strong>5.0 rating</strong><small>Upwork client reviews</small></span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section surface" id="skills">
-      <div class="section-heading">
-        <p class="eyebrow">Skills</p>
-        <h2>Stack built around PHP products, WordPress ecosystems, and fast client delivery.</h2>
-      </div>
-      <div class="skills-grid">
-        <article class="skill-card">
-          <h3>Backend</h3>
-          <p>PHP Core, Laravel, CodeIgniter, WordPress, WooCommerce, REST APIs, MySQL</p>
-        </article>
-        <article class="skill-card">
-          <h3>Frontend</h3>
-          <p>Livewire, Vue.js, React.js, JavaScript, HTML5, CSS3, AJAX</p>
-        </article>
-        <article class="skill-card">
-          <h3>WordPress</h3>
-          <p>Plugin development, theme customization, WooCommerce hooks, shortcodes, blocks, Divi 5 modules</p>
-        </article>
-        <article class="skill-card">
-          <h3>Tools</h3>
-          <p>Git, GitHub, Composer, npm, XAMPP, Netlify, GitHub Pages</p>
-        </article>
+    <section class="stats" aria-label="Highlights">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat">
+            <strong>2021&ndash;Present</strong>
+            <span>Upwork &amp; freelance experience</span>
+          </div>
+          <div class="stat">
+            <strong>PHP Frameworks</strong>
+            <span>Laravel, CodeIgniter 3/4, Livewire apps</span>
+          </div>
+          <div class="stat">
+            <strong>WordPress</strong>
+            <span>Plugins, themes, WooCommerce, Divi 5</span>
+          </div>
+          <div class="stat">
+            <strong>Flutter Apps</strong>
+            <span>Cross-platform mobile apps for Android &amp; iOS</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="services">
-      <div class="section-heading">
-        <p class="eyebrow">Services</p>
-        <h2>Focused services for remote clients who need reliable implementation.</h2>
-      </div>
-      <div class="services-grid">
-        <article class="service-card">
-          <span class="service-index">01</span>
-          <h3>Laravel Applications</h3>
-          <p>Admin dashboards, CRUD systems, Livewire interfaces, database workflows, and role-friendly business tools.</p>
-        </article>
-        <article class="service-card">
-          <span class="service-index">02</span>
-          <h3>WordPress Plugins &amp; Themes</h3>
-          <p>Custom plugins, theme customization, admin settings, frontend shortcodes, blocks, and clean WordPress integration.</p>
-        </article>
-        <article class="service-card">
-          <span class="service-index">03</span>
-          <h3>WooCommerce Customization</h3>
-          <p>Product flows, order tracking, checkout/customer account improvements, sale tools, upsells, and HPOS-aware plugin work.</p>
-        </article>
-        <article class="service-card">
-          <span class="service-index">04</span>
-          <h3>Frontend Integrations</h3>
-          <p>AJAX interactions, Vue.js or React.js components, static landing pages, product showcases, and responsive UI polish.</p>
-        </article>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 class="section-title" id="about-title">Developer for practical web &amp; mobile products, client workflows, and eCommerce systems.</h2>
+          <div class="prose">
+            <p>I am a PHP developer focused on Laravel and CodeIgniter 3/4 applications, WordPress plugin/theme development, WooCommerce customization, and modern frontend integrations. I also build cross-platform mobile apps with Flutter. Since 2021, I have worked through Upwork and project-based freelance work, building business tools, customer portals, product demos, admin panels, and conversion-focused eCommerce features.</p>
+            <p>My work is strongest where backend logic meets a polished user experience: Laravel + Livewire dashboards, CodeIgniter modules, WooCommerce order and product workflows, custom WordPress modules, AJAX interactions, Vue.js or React.js components, and Flutter apps that talk to PHP backends through REST APIs.</p>
+          </div>
+        </div>
+        <aside class="card about-card" data-reveal>
+          <h3>Best fit projects</h3>
+          <ul class="check-list">
+            <li>Laravel, Livewire, and CodeIgniter 3/4 business applications</li>
+            <li>WordPress plugin development and customization</li>
+            <li>WooCommerce product, checkout, order, and customer flows</li>
+            <li>Flutter mobile apps connected to PHP/REST backends</li>
+            <li>Static product showcases for plugins and SaaS tools</li>
+          </ul>
+          <a class="text-link" href="#contact">Discuss your project <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </aside>
       </div>
     </section>
 
-    <section class="section surface" id="projects">
-      <div class="section-heading">
-        <p class="eyebrow">Featured Projects</p>
-        <h2>Portfolio work that clients can inspect through live demos and technical proof.</h2>
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">Stack built around PHP products, WordPress ecosystems, Flutter apps, and fast client delivery.</h2>
+        </div>
+        <div class="grid grid-4" data-stagger>
+          <article class="card skill-card">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+            <h3>Backend</h3>
+            <ul class="chips">
+              <li>PHP Core</li>
+              <li>Laravel</li>
+              <li>CodeIgniter 3</li>
+              <li>CodeIgniter 4</li>
+              <li>REST APIs</li>
+              <li>MySQL</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-plug"/></svg></span>
+            <h3>WordPress</h3>
+            <ul class="chips">
+              <li>WordPress</li>
+              <li>WooCommerce</li>
+              <li>Plugin development</li>
+              <li>Theme customization</li>
+              <li>WooCommerce hooks</li>
+              <li>Shortcodes</li>
+              <li>Blocks</li>
+              <li>Divi 5 modules</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+            <h3>Frontend</h3>
+            <ul class="chips">
+              <li>Livewire</li>
+              <li>Vue.js</li>
+              <li>React.js</li>
+              <li>JavaScript</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>AJAX</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <h3>Mobile</h3>
+            <ul class="chips">
+              <li>Flutter</li>
+              <li>Dart</li>
+              <li>Android</li>
+              <li>iOS</li>
+              <li>REST API integration</li>
+              <li>Cross-platform UI</li>
+            </ul>
+          </article>
+          <div class="card tools-strip">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-git"/></svg></span>
+            <h3>Tools &amp; workflow</h3>
+            <ul class="chips">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Composer</li>
+              <li>npm</li>
+              <li>XAMPP</li>
+              <li>Netlify</li>
+              <li>GitHub Pages</li>
+            </ul>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="project-grid">
-        <article class="project-card featured">
-          <a class="project-media" href="https://optical-pms.netlify.app/" target="_blank" rel="noopener" aria-label="Open Optical PMS demo">
-            <img src="assets/img/optical-pms.png" alt="Optical PMS Laravel and Livewire application screenshot">
-          </a>
-          <div class="project-body">
-            <p class="project-type">Laravel + Livewire App</p>
-            <h3>Optical PMS</h3>
-            <p>Practice management system showcase for optical business workflows, admin screens, patient/customer data, and operational reporting concepts.</p>
-            <div class="tags">
-              <span>Laravel</span>
-              <span>Livewire</span>
-              <span>MySQL</span>
-              <span>Dashboard</span>
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">Focused services for remote clients who need reliable implementation.</h2>
+        </div>
+        <div class="grid grid-3" data-stagger>
+          <article class="card service-card">
+            <span class="service-index">01</span>
+            <h3>Laravel Applications</h3>
+            <p>Admin dashboards, CRUD systems, Livewire interfaces, database workflows, and role-friendly business tools.</p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">02</span>
+            <h3>CodeIgniter 3 &amp; 4 Development</h3>
+            <p>New features, bug fixes, and changes to existing CodeIgniter 3 and 4 apps and scripts, plus upgrades from CodeIgniter&nbsp;3&nbsp;to&nbsp;4.</p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">03</span>
+            <h3>WordPress Plugins &amp; Themes</h3>
+            <p>Custom plugins, theme customization, admin settings, frontend shortcodes, blocks, and clean WordPress integration.</p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">04</span>
+            <h3>WooCommerce Customization</h3>
+            <p>Product flows, order tracking, checkout/customer account improvements, sale tools, upsells, and HPOS-aware plugin work.</p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">05</span>
+            <h3>Flutter Mobile Apps</h3>
+            <p>Cross-platform Android and iOS apps built with Flutter, connected to your Laravel, CodeIgniter, or WordPress backend through REST APIs.</p>
+          </article>
+          <article class="card service-card">
+            <span class="service-index">06</span>
+            <h3>Frontend Integrations</h3>
+            <p>AJAX interactions, Vue.js or React.js components, static landing pages, product showcases, and responsive UI polish.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Featured Projects</p>
+          <h2 id="projects-title">Portfolio work that clients can inspect through live demos and technical proof.</h2>
+        </div>
+
+        <div class="projects-featured">
+          <article class="card project project-featured" data-reveal>
+            <a class="project-media" href="https://optical-pms.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Optical PMS live demo">
+              <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">optical-pms.netlify.app</span></div>
+              <img src="assets/img/optical-pms.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="Optical PMS Laravel and Livewire application screenshot">
+            </a>
+            <div class="project-body">
+              <p class="project-type">Laravel + Livewire App</p>
+              <h3>Optical PMS</h3>
+              <p>Practice management system showcase for optical business workflows, admin screens, patient/customer data, and operational reporting concepts.</p>
+              <ul class="tags">
+                <li>Laravel</li>
+                <li>Livewire</li>
+                <li>MySQL</li>
+                <li>Dashboard</li>
+              </ul>
+              <a class="btn btn-primary" href="https://optical-pms.netlify.app/" target="_blank" rel="noopener">View live demo <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://optical-pms.netlify.app/" target="_blank" rel="noopener">View live demo</a>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card featured">
-          <a class="project-media" href="https://trackforge-pro.netlify.app/" target="_blank" rel="noopener" aria-label="Open TrackForge Pro demo">
-            <img src="assets/img/trackforge-pro.png" alt="TrackForge Pro WooCommerce tracking portal screenshot">
-          </a>
-          <div class="project-body">
-            <p class="project-type">WooCommerce Plugin</p>
-            <h3>TrackForge Pro</h3>
-            <p>Customer tracking portal with branded timelines, order lookup, ETA, email alerts, WhatsApp providers, courier visibility, My Account integration, blocks, and logs.</p>
-            <div class="tags">
-              <span>WordPress</span>
-              <span>WooCommerce</span>
-              <span>WhatsApp API</span>
-              <span>Blocks</span>
+          <article class="card project project-featured" data-reveal>
+            <a class="project-media" href="https://trackforge-pro.netlify.app/" target="_blank" rel="noopener" aria-label="Open the TrackForge Pro live demo">
+              <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">trackforge-pro.netlify.app</span></div>
+              <img src="assets/img/trackforge-pro.webp" width="1600" height="1111" loading="lazy" decoding="async" alt="TrackForge Pro WooCommerce tracking portal screenshot">
+            </a>
+            <div class="project-body">
+              <p class="project-type">WooCommerce Plugin</p>
+              <h3>TrackForge Pro</h3>
+              <p>Customer tracking portal with branded timelines, order lookup, ETA, email alerts, WhatsApp providers, courier visibility, My Account integration, blocks, and logs.</p>
+              <ul class="tags">
+                <li>WordPress</li>
+                <li>WooCommerce</li>
+                <li>WhatsApp API</li>
+                <li>Blocks</li>
+              </ul>
+              <a class="btn btn-primary" href="https://trackforge-pro.netlify.app/" target="_blank" rel="noopener">View live demo <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://trackforge-pro.netlify.app/" target="_blank" rel="noopener">View live demo</a>
-          </div>
-        </article>
+          </article>
+        </div>
 
-        <article class="project-card">
-          <a class="project-media" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener" aria-label="Open post-purchase and flash sale demo">
-            <img src="assets/img/front-post-purchase.gif" alt="Post-purchase one-click upsell WooCommerce frontend demo">
-          </a>
-          <div class="project-body">
-            <p class="project-type">WooCommerce Growth Suite</p>
-            <h3>Post-Purchase One-Click Upsell</h3>
-            <p>Thank-you page upsell flow with product-based rules, repeatable admin settings, validation, and one-click add-to-order conversion flow.</p>
-            <div class="tags">
-              <span>WooCommerce</span>
-              <span>Upsell</span>
-              <span>PHP</span>
+        <div class="projects-grid" data-stagger>
+          <article class="card project">
+            <a class="project-media media-stage" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener" aria-label="Open the post-purchase upsell demo">
+              <img src="assets/img/post-purchase-offer.webp" width="1004" height="304" loading="lazy" decoding="async" style="--w: 100%" alt="One-click upsell offer shown on the WooCommerce thank-you page">
+            </a>
+            <div class="project-body">
+              <p class="project-type">WooCommerce Growth Suite</p>
+              <h3>Post-Purchase One-Click Upsell</h3>
+              <p>Thank-you page upsell flow with product-based rules, repeatable admin settings, validation, and one-click add-to-order conversion flow.</p>
+              <ul class="tags">
+                <li>WooCommerce</li>
+                <li>Upsell</li>
+                <li>PHP</li>
+              </ul>
+              <a class="btn btn-soft btn-sm" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener">View live demo <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener">View live demo</a>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-          <a class="project-media" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener" aria-label="Open FlashTick demo">
-            <img src="assets/img/front-flash-sale.gif" alt="FlashTick WooCommerce sale countdown frontend demo">
-          </a>
-          <div class="project-body">
-            <p class="project-type">WooCommerce Plugin</p>
-            <h3>FlashTick Discount Expiry Timer</h3>
-            <p>Sale countdown plugin that uses WooCommerce scheduled sale dates and AJAX price refresh when a product sale expires.</p>
-            <div class="tags">
-              <span>WordPress</span>
-              <span>AJAX</span>
-              <span>Countdown</span>
+          <article class="card project">
+            <a class="project-media media-stage" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener" aria-label="Open the FlashTick showcase">
+              <img src="assets/img/flash-sale-timer.webp" width="400" height="150" loading="lazy" decoding="async" style="--w: 70%" alt="FlashTick sale countdown timer on a WooCommerce product">
+            </a>
+            <div class="project-body">
+              <p class="project-type">WooCommerce Plugin</p>
+              <h3>FlashTick Discount Expiry Timer</h3>
+              <p>Sale countdown plugin that uses WooCommerce scheduled sale dates and AJAX price refresh when a product sale expires.</p>
+              <ul class="tags">
+                <li>WordPress</li>
+                <li>AJAX</li>
+                <li>Countdown</li>
+              </ul>
+              <a class="btn btn-soft btn-sm" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener">View showcase <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://post-purchase-and-flash-sale.netlify.app/" target="_blank" rel="noopener">View showcase</a>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-          <a class="project-media" href="https://metricflow-divi5.netlify.app/" target="_blank" rel="noopener" aria-label="Open MetricFlow Divi 5 demo">
-            <img src="assets/img/metricflow-divi5.png" alt="MetricFlow Divi 5 animated counter module screenshot">
-          </a>
-          <div class="project-body">
-            <p class="project-type">Divi 5 Module Plugin</p>
-            <h3>MetricFlow Counter</h3>
-            <p>Animated counter modules for Divi 5 with scroll-triggered count-ups, six layouts, icons, links, progress bars, gradients, and responsive groups.</p>
-            <div class="tags">
-              <span>Divi 5</span>
-              <span>React</span>
-              <span>WordPress</span>
+          <article class="card project">
+            <a class="project-media media-stage" href="https://metricflow-divi5.netlify.app/" target="_blank" rel="noopener" aria-label="Open the MetricFlow live demo">
+              <img src="assets/img/metricflow-divi5.webp" width="1400" height="778" loading="lazy" decoding="async" style="--w: 80%" alt="MetricFlow animated counter module for Divi 5">
+            </a>
+            <div class="project-body">
+              <p class="project-type">Divi 5 Module Plugin</p>
+              <h3>MetricFlow Counter</h3>
+              <p>Animated counter modules for Divi 5 with scroll-triggered count-ups, six layouts, icons, links, progress bars, gradients, and responsive groups.</p>
+              <ul class="tags">
+                <li>Divi 5</li>
+                <li>React</li>
+                <li>WordPress</li>
+              </ul>
+              <a class="btn btn-soft btn-sm" href="https://metricflow-divi5.netlify.app/" target="_blank" rel="noopener">View live demo <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://metricflow-divi5.netlify.app/" target="_blank" rel="noopener">View live demo</a>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-          <div class="project-media theme-preview" aria-label="Custom dark mode toggle visual preview">
-            <div class="mini-browser">
-              <div class="mini-topbar"></div>
-              <div class="mini-content">
-                <div>
-                  <span class="mini-label">Custom Dark Mode Toggle</span>
-                  <strong>Sun/Moon website mode switch</strong>
+          <article class="card project">
+            <div class="project-media media-stage" role="img" aria-label="Preview of a website switching between light and dark mode">
+              <div class="mock-site" aria-hidden="true">
+                <div class="mock-half">
+                  <span class="mock-line is-title"></span>
+                  <span class="mock-line"></span>
+                  <span class="mock-line w-80"></span>
+                  <span class="mock-line w-60"></span>
                 </div>
-                <span class="toggle-visual"></span>
+                <div class="mock-half is-dark">
+                  <span class="mock-line is-title"></span>
+                  <span class="mock-line"></span>
+                  <span class="mock-line w-80"></span>
+                  <span class="mock-line w-40"></span>
+                </div>
+                <span class="mock-toggle"></span>
               </div>
             </div>
-          </div>
-          <div class="project-body">
-            <p class="project-type">WordPress Utility Plugin</p>
-            <h3>Custom Dark Mode Toggle</h3>
-            <p>Lightweight WordPress plugin that adds a polished corner Sun/Moon toggle and switches website styling for dark mode support.</p>
-            <div class="tags">
-              <span>WordPress</span>
-              <span>JavaScript</span>
-              <span>CSS</span>
+            <div class="project-body">
+              <p class="project-type">WordPress Utility Plugin</p>
+              <h3>Custom Dark Mode Toggle</h3>
+              <p>Lightweight WordPress plugin that adds a polished corner Sun/Moon toggle and switches website styling for dark mode support.</p>
+              <ul class="tags">
+                <li>WordPress</li>
+                <li>JavaScript</li>
+                <li>CSS</li>
+              </ul>
+              <a class="btn btn-soft btn-sm" href="https://github.com/akhlaque11" target="_blank" rel="noopener">View GitHub <svg class="icon icon-external" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <a class="text-link" href="https://github.com/akhlaque11" target="_blank" rel="noopener">View GitHub</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="section-heading">
-        <p class="eyebrow">Experience</p>
-        <h2>Project-based delivery for remote clients and portfolio products.</h2>
-      </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <span class="timeline-date">2021-Present</span>
-          <div>
-            <h3>Upwork / Freelance PHP, Laravel &amp; WordPress Developer</h3>
-            <p>Delivering remote client work and portfolio projects across Laravel apps, WordPress plugins, WooCommerce customizations, product demos, frontend integrations, and troubleshooting.</p>
-          </div>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-date">Current Focus</span>
-          <div>
-            <h3>Plugin products and client-ready showcases</h3>
-            <p>Building marketplace-style WordPress/WooCommerce plugins with documentation, clean demos, reviewer-ready behavior, and practical business use cases.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section surface reviews-section" id="reviews">
-      <div class="section-heading reviews-heading">
-        <div>
-          <p class="eyebrow">Client Feedback</p>
-          <h2>Verified Upwork project reviews from completed client work.</h2>
+          </article>
         </div>
-        <a class="text-link" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">View Upwork profile</a>
       </div>
+    </section>
 
-      <div class="reviews-carousel" data-review-carousel>
-        <button class="review-control" type="button" data-review-prev aria-label="Previous review">&larr;</button>
-        <div class="reviews-viewport">
-          <div class="reviews-track" data-review-track>
-            <article class="review-card">
-              <p class="review-title">Looking for a laravel web developer (Entry level)</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"Well done!."</blockquote>
-            </article>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container split">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Experience</p>
+          <h2 id="experience-title">Project-based delivery for remote clients and portfolio products.</h2>
+          <a class="btn btn-ghost" href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">Download CV <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+        </div>
+        <div class="timeline" data-stagger>
+          <article class="timeline-item">
+            <div class="card timeline-card">
+              <span class="timeline-date">2021 &ndash; Present</span>
+              <h3>Upwork / Freelance PHP, Laravel, CodeIgniter &amp; WordPress Developer</h3>
+              <p>Delivering remote client work and portfolio projects across Laravel and CodeIgniter 3/4 apps, WordPress plugins, WooCommerce customizations, Flutter mobile apps, product demos, frontend integrations, and troubleshooting.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="card timeline-card">
+              <span class="timeline-date">Current Focus</span>
+              <h3>Plugin products and client-ready showcases</h3>
+              <p>Building marketplace-style WordPress/WooCommerce plugins with documentation, clean demos, reviewer-ready behavior, and practical business use cases.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <article class="review-card">
-              <p class="review-title">Looking for a CodeIgniter Expert</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"He has done what exactly I said. Did his job very well and provided me the full report. We will work in the future again!"</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">Laravel Developer needed to modify my web app designed for mobile</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"A good developer that did a lot of things for us. Thank you and see you again!"</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">Modify RSS feeds in Codeigniter 4 script (Modesy)</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"Project completed successfully."</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">Coupon website</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"great developer, good communication, fast response, will work with him again"</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">PHP MySQL, For image debugging.</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"He successfully identified the error in record time. Thank you for your help. I have a future project and recommend you to the community who will need your services."</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">Expert CodeIgniter 4 developer needed for modification of an existing script</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"Akhlaque was helpful during the length of the project. Expert PHP developer. Recommended."</blockquote>
-            </article>
-
-            <article class="review-card">
-              <p class="review-title">Website server migration</p>
-              <div class="review-rating" aria-label="5.0 out of 5 stars"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong>5.0</strong></div>
-              <blockquote>"We loved working with AK. His work is very good and he is willing to do whatever it takes to ensure everything is done."</blockquote>
-            </article>
+    <section class="section section-alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head section-head-row" data-reveal>
+          <div>
+            <p class="eyebrow">Client Feedback</p>
+            <h2 id="reviews-title">Verified Upwork project reviews from completed client work.</h2>
+            <p class="reviews-summary">
+              <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span><strong>5.0</strong> on all 8 reviews below</span>
+              <a class="text-link" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">View Upwork profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" type="button" data-carousel-prev aria-controls="reviews-track" aria-label="Previous reviews"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button class="carousel-btn" type="button" data-carousel-next aria-controls="reviews-track" aria-label="Next reviews"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
-        <button class="review-control" type="button" data-review-next aria-label="Next review">&rarr;</button>
+
+        <div class="carousel-track" id="reviews-track" data-carousel-track role="region" aria-label="Client reviews" tabindex="0">
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>He successfully identified the error in record time. Thank you for your help. I have a future project and recommend you to the community who will need your services.</blockquote>
+            <p class="review-project"><span>Upwork project</span>PHP MySQL, For image debugging.</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>We loved working with AK. His work is very good and he is willing to do whatever it takes to ensure everything is done.</blockquote>
+            <p class="review-project"><span>Upwork project</span>Website server migration</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>He has done what exactly I said. Did his job very well and provided me the full report. We will work in the future again!</blockquote>
+            <p class="review-project"><span>Upwork project</span>Looking for a CodeIgniter Expert</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>Akhlaque was helpful during the length of the project. Expert PHP developer. Recommended.</blockquote>
+            <p class="review-project"><span>Upwork project</span>Expert CodeIgniter 4 developer needed for modification of an existing script</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>great developer, good communication, fast response, will work with him again</blockquote>
+            <p class="review-project"><span>Upwork project</span>Coupon website</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>A good developer that did a lot of things for us. Thank you and see you again!</blockquote>
+            <p class="review-project"><span>Upwork project</span>Laravel Developer needed to modify my web app designed for mobile</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>Project completed successfully.</blockquote>
+            <p class="review-project"><span>Upwork project</span>Modify RSS feeds in Codeigniter 4 script (Modesy)</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>Well done!</blockquote>
+            <p class="review-project"><span>Upwork project</span>Looking for a Laravel web developer</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section surface" id="proof">
-      <div class="section-heading">
-        <p class="eyebrow">Proof Links</p>
-        <h2>Technical demos, code profile, freelance profile, and CV in one place.</h2>
-      </div>
-      <div class="proof-links">
-        <a href="https://github.com/akhlaque11" target="_blank" rel="noopener">
-          <span>GitHub</span>
-          <strong>github.com/akhlaque11</strong>
-        </a>
-        <a href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">
-          <span>Upwork</span>
-          <strong>Freelance profile</strong>
-        </a>
-        <a href="https://www.youtube.com/channel/UCOEaPuTAFePxuEOhCjQaPPA" target="_blank" rel="noopener">
-          <span>YouTube</span>
-          <strong>Technical demos</strong>
-        </a>
-        <a href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">
-          <span>CV</span>
-          <strong>Download PDF</strong>
-        </a>
+    <section class="section section-tight" id="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Proof Links</p>
+          <h2 id="proof-title">Technical demos, code profile, freelance profile, and CV in one place.</h2>
+        </div>
+        <div class="grid grid-4" data-stagger>
+          <a class="card link-card" href="https://github.com/akhlaque11" target="_blank" rel="noopener">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-github"/></svg></span>
+            <span class="link-text"><span class="link-label">GitHub</span><strong>github.com/akhlaque11</strong></span>
+            <svg class="icon link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="card link-card" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+            <span class="link-text"><span class="link-label">Upwork</span><strong>Freelance profile</strong></span>
+            <svg class="icon link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="card link-card" href="https://www.youtube.com/channel/UCOEaPuTAFePxuEOhCjQaPPA" target="_blank" rel="noopener">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-youtube"/></svg></span>
+            <span class="link-text"><span class="link-label">YouTube</span><strong>Technical demos</strong></span>
+            <svg class="icon link-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a class="card link-card" href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">
+            <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-file"/></svg></span>
+            <span class="link-text"><span class="link-label">CV</span><strong>Download PDF</strong></span>
+            <svg class="icon link-arrow" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Need a PHP, Laravel, WordPress, or WooCommerce developer for remote work?</h2>
-        <p>Send the project details by email, WhatsApp, or Upwork. I can help with custom plugins, Laravel apps, WooCommerce workflows, theme customization, and frontend integrations.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="button primary" href="mailto:akhlaque@akhlaque.dev">Email Akhlaque</a>
-        <a class="button whatsapp" href="https://wa.me/923053225577?text=Hi%20Akhlaque%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
-        <a class="button secondary" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">View Upwork</a>
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Need a PHP, Laravel, CodeIgniter, WordPress, or Flutter developer for remote work?</h2>
+            <p>Send the project details by email, WhatsApp, or Upwork. I can help with Laravel and CodeIgniter apps, custom WordPress plugins, WooCommerce workflows, Flutter mobile apps, and frontend integrations.</p>
+            <a class="contact-email" href="mailto:akhlaque@akhlaque.dev"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>akhlaque@akhlaque.dev</a>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:akhlaque@akhlaque.dev"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Email Akhlaque</a>
+            <a class="btn btn-whatsapp btn-lg" href="https://wa.me/923053225577?text=Hi%20Akhlaque%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+            <a class="btn btn-ghost btn-lg" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>View Upwork</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Akhlaque Ahmed. PHP Laravel &amp; WordPress/WooCommerce Plugin Developer.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Akhlaque Ahmed, back to top">
+            <span class="brand-mark" aria-hidden="true">AA</span>
+            <span class="brand-name">Akhlaque Ahmed</span>
+          </a>
+          <p>PHP developer for Laravel, CodeIgniter 3/4, and WordPress/WooCommerce, plus Flutter mobile apps for remote clients.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Explore</p>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#reviews">Reviews</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Profiles</p>
+          <a href="https://github.com/akhlaque11" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://www.youtube.com/channel/UCOEaPuTAFePxuEOhCjQaPPA" target="_blank" rel="noopener">YouTube</a>
+          <a href="assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Contact</p>
+          <a href="mailto:akhlaque@akhlaque.dev">akhlaque@akhlaque.dev</a>
+          <a href="https://wa.me/923053225577?text=Hi%20Akhlaque%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Akhlaque Ahmed. PHP, Laravel, CodeIgniter, WordPress &amp; Flutter Developer.</p>
+        <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
   </footer>
 
   <script src="assets/js/main.js"></script>
