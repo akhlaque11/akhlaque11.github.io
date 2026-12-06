@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Website Check: Speed, Errors, Mobile &amp; SEO | Akhlaque Ahmed</title>
+  <meta name="description" content="Get a free check of your website. I review speed, mobile layout, errors and broken links, HTTPS and security basics, and SEO basics, then email you a short summary. No obligation.">
+  <meta name="author" content="Akhlaque Ahmed">
+  <link rel="canonical" href="https://akhlaque.dev/check/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070b19">
+
+  <!-- Pick the saved theme (or the device setting) before the page paints -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f8fc' : '#070b19');
+    })();
+  </script>
+
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Akhlaque Ahmed">
+  <meta property="og:title" content="Free Website Check: Speed, Errors, Mobile &amp; SEO">
+  <meta property="og:description" content="Send your website link and get a short summary of what's holding it back, by email. Free, no obligation.">
+  <meta property="og:url" content="https://akhlaque.dev/check/">
+  <meta property="og:image" content="https://akhlaque.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akhlaque Ahmed, PHP Laravel, CodeIgniter, WordPress and Flutter developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Website Check: Speed, Errors, Mobile &amp; SEO">
+  <meta name="twitter:description" content="Send your website link and get a short summary of what's holding it back, by email. Free, no obligation.">
+  <meta name="twitter:image" content="https://akhlaque.dev/assets/img/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Free website check",
+    "serviceType": "Website audit",
+    "url": "https://akhlaque.dev/check/",
+    "description": "A free review of a website's speed, mobile layout, errors and broken links, HTTPS and security basics, and SEO basics, with a short summary sent by email.",
+    "areaServed": "Worldwide",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "provider": {
+      "@type": "Person",
+      "name": "Akhlaque Ahmed",
+      "url": "https://akhlaque.dev/",
+      "email": "mailto:akhlaque@akhlaque.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11ZM21.85 2.15 10.91 13.09"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Akhlaque Ahmed, home page">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <span class="brand-name">Akhlaque Ahmed</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+        <a href="/#services">Services</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="/#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#contact">Get my free check</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Free website check for businesses worldwide</p>
+          <h1 class="hero-title" id="hero-title">Find out what's <span class="text-gradient">holding your website</span> back.</h1>
+          <p class="hero-lede">Send me your website link. I'll check its speed, mobile layout, errors, security basics and SEO, then email you a short, clear summary of what I found. It's free, and there's no obligation.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contact">Get my free check <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="/#projects">See my work</a>
+          </div>
+          <ul class="hero-assure" aria-label="About the free website check">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Free, no obligation</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No logins needed</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Results by email</li>
+          </ul>
+        </div>
+
+        <div class="card check-panel">
+          <p class="mini-title">What I check on your site</p>
+          <ul class="check-list">
+            <li><strong>Speed</strong><span>Slow pages and heavy images</span></li>
+            <li><strong>Mobile</strong><span>How your site looks and works on phones</span></li>
+            <li><strong>Errors</strong><span>Broken links, images and forms</span></li>
+            <li><strong>Security basics</strong><span>HTTPS and basic security settings</span></li>
+            <li><strong>SEO basics</strong><span>Page titles and descriptions</span></li>
+          </ul>
+          <p class="check-panel-note">I only look at the public pages of your site, so you don't need to share any logins or payment details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2 id="process-title">Four simple steps, starting with a free check.</h2>
+        </div>
+        <ol class="steps" data-stagger>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Send your website</h3>
+            <p>Share your link using the form below, email, or WhatsApp.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>Get your free check</h3>
+            <p>I review speed, mobile layout, errors, broken links, security basics, and SEO, then email you what I found.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Decide what's next</h3>
+            <p>If you want anything fixed, we agree on the scope, cost, and timeline first. If not, the summary is yours to keep.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3>Fixed, tested, delivered</h3>
+            <p>I make the changes, test them on desktop and mobile, and show you what was done.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Client Feedback</p>
+          <h2 id="reviews-title">What clients say after the work is done.</h2>
+          <p class="reviews-summary">
+            <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span><strong>5.0</strong> on verified Upwork reviews</span>
+            <a class="text-link" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">View Upwork profile <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </p>
+        </div>
+        <div class="grid grid-3" data-stagger>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>He successfully identified the error in record time. Thank you for your help. I have a future project and recommend you to the community who will need your services.</blockquote>
+            <p class="review-project"><span>Upwork project</span>PHP MySQL, For image debugging.</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>We loved working with AK. His work is very good and he is willing to do whatever it takes to ensure everything is done.</blockquote>
+            <p class="review-project"><span>Upwork project</span>Website server migration</p>
+          </article>
+          <article class="card review-card">
+            <p class="review-stars"><span class="sr-only">Rated 5.0 out of 5</span><span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><strong aria-hidden="true">5.0</strong></p>
+            <blockquote>He has done what exactly I said. Did his job very well and provided me the full report. We will work in the future again!</blockquote>
+            <p class="review-project"><span>Upwork project</span>Looking for a CodeIgniter Expert</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div class="contact-intro">
+            <p class="eyebrow">Free website check</p>
+            <h2 id="contact-title">Send your link. I'll take a look.</h2>
+            <p>Fill in the form and I'll review your website, then email you a short summary of what I found: what's working, what's broken, and what I'd fix first.</p>
+            <p class="contact-alt">Prefer email or WhatsApp? Contact me directly:</p>
+            <a class="contact-email" href="mailto:akhlaque@akhlaque.dev?subject=Free%20website%20check"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>akhlaque@akhlaque.dev</a>
+            <div class="contact-direct">
+              <a class="btn btn-whatsapp" href="https://wa.me/923053225577?text=Hi%20Akhlaque%2C%20I%27d%20like%20a%20free%20website%20check.%20My%20website%20is%3A" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+              <a class="btn btn-ghost" href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg>Upwork</a>
+            </div>
+          </div>
+
+          <!-- Sent by Web3Forms (web3forms.com). The access key is meant to be public. -->
+          <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-contact-form>
+            <input type="hidden" name="access_key" value="6e7ae34c-9a45-4a91-bcf1-935d36df89b9">
+            <input type="hidden" name="subject" value="New request from akhlaque.dev/check">
+            <input type="hidden" name="from_name" value="akhlaque.dev">
+            <input type="hidden" name="page" value="akhlaque.dev/check/">
+            <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cf-name">Your name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-website">Website link <span class="optional" data-website-optional hidden>(optional)</span></label>
+              <input id="cf-website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourbusiness.com" required>
+            </div>
+            <div class="field">
+              <label for="cf-topic">What do you need?</label>
+              <div class="select-wrap">
+                <select id="cf-topic" name="topic">
+                  <option>Free website check</option>
+                  <option>Fix a problem on my website</option>
+                  <option>New website or web app</option>
+                  <option>Flutter mobile app</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message <span class="optional">(optional)</span></label>
+              <textarea id="cf-message" name="message" rows="4" placeholder="Anything I should know? For example, what isn't working."></textarea>
+            </div>
+            <button class="btn btn-primary btn-lg" type="submit">Get my free check <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button>
+            <p class="form-note">Free and no obligation. Your details are only used to reply to you.</p>
+            <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container split">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions about the free check.</h2>
+          <p class="section-sub">Can't find your answer? Send me a message and I'll reply by email.</p>
+          <a class="btn btn-ghost" href="/">See my full portfolio <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" name="faq" open>
+            <summary>Is the check really free?</summary>
+            <div class="faq-answer">
+              <p>Yes. There is no cost and no obligation. I only look at the public pages of your site, so you don't need to share any logins or payment details.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>What do I get?</summary>
+            <div class="faq-answer">
+              <p>A short summary by email covering loading speed and heavy images, how your site works on phones, errors and broken links or images, HTTPS and basic security settings, and SEO basics such as page titles and descriptions.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Do I have to hire you afterwards?</summary>
+            <div class="faq-answer">
+              <p>No. The summary is yours to keep. If you'd like me to fix anything, I'll quote first, and nothing starts until you agree.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Can you fix a website someone else built?</summary>
+            <div class="faq-answer">
+              <p>Yes. A lot of my work is on existing code: WordPress and WooCommerce sites, Laravel and CodeIgniter 3/4 apps, and custom PHP scripts.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="faq">
+            <summary>Do you work with businesses in my country?</summary>
+            <div class="faq-answer">
+              <p>Yes. I work fully remotely with businesses anywhere in the world, and we keep in touch by email or WhatsApp.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/" aria-label="Akhlaque Ahmed, home page">
+            <span class="brand-mark" aria-hidden="true">AA</span>
+            <span class="brand-name">Akhlaque Ahmed</span>
+          </a>
+          <p>PHP, Laravel, CodeIgniter 3/4, WordPress and Flutter developer. I fix and build websites and apps for businesses worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Explore</p>
+          <a href="/#services">Services</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#reviews">Reviews</a>
+          <a href="/#faq">FAQ</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Profiles</p>
+          <a href="https://github.com/akhlaque11" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.upwork.com/freelancers/~01869c38de4f145359" target="_blank" rel="noopener">Upwork</a>
+          <a href="https://www.youtube.com/channel/UCOEaPuTAFePxuEOhCjQaPPA" target="_blank" rel="noopener">YouTube</a>
+          <a href="/assets/files/akhlaque-ahmed-cv.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Contact</p>
+          <a href="#contact">Free website check</a>
+          <a href="mailto:akhlaque@akhlaque.dev">akhlaque@akhlaque.dev</a>
+          <a href="https://wa.me/923053225577?text=Hi%20Akhlaque%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Akhlaque Ahmed. PHP, Laravel, CodeIgniter, WordPress &amp; Flutter Developer.</p>
+        <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9b9d5f713f7a41c29b8d24771d66c807"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
