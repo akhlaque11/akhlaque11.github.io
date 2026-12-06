@@ -1653,7 +1653,9 @@ html:not(.js) .theme-toggle {
   padding: 6px 2px 26px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
+  /* No `scroll-behavior: smooth` here: with scroll snapping, Chrome makes a smooth snap scroll
+     on page load, which stops Largest Contentful Paint from being recorded (PageSpeed shows NO_LCP).
+     main.js already asks for smooth scrolling when the arrow buttons are used. */
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
